@@ -96,6 +96,11 @@ fn search_directories() -> Vec<PathBuf> {
         }
         if let Ok(local) = std::env::var("LOCALAPPDATA") {
             let l = PathBuf::from(local);
+            // Antigravity CLI (agy) installs its standalone executable here on Windows.
+            // Include both common layouts so the app can detect it even when the
+            // installer did not add the directory to the GUI app's inherited PATH.
+            push_dir(l.join("agy").join("bin"));
+            push_dir(l.join("Programs").join("agy").join("bin"));
             push_dir(l.join("Programs").join("Antigravity").join("bin"));
             push_dir(l.join("Programs").join("claude"));
             push_dir(l.join("Microsoft").join("WinGet").join("Links"));
